@@ -1,0 +1,32 @@
+{
+  "name": "meeting-bot",
+  "version": "1.0.0",
+  "description": "Puppeteer-based Google Meet bot for Speaky agent",
+  "main": "dist/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node -r dotenv/config dist/index.js",
+    "dev": "ts-node -r dotenv/config src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@speaky/audio": "workspace:*",
+    "@speaky/core": "workspace:*",
+    "@speaky/llm": "workspace:*",
+    "@speaky/stt": "workspace:*",
+    "@speaky/tts": "workspace:*",
+    "dotenv": "^16.4.5",
+    "minimist": "^1.2.8",
+    "puppeteer": "^22.8.2",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  },
+  "devDependencies": {
+    "@types/minimist": "^1.2.5",
+    "@types/node": "^20.12.12",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  }
+}

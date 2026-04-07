@@ -1,0 +1,25 @@
+node_modules/
+dist/
+*.log
+
+# Secrets & config
+.env
+
+# Audio files
+*.wav
+*.mp3
+*.onnx
+
+# Chrome browser profiles (contain session cookies / login data)
+chromium-profile/
+bot-profile/
+
+# Piper TTS binaries (download separately per README)
+piper/
+piper.tar.gz
+
+# Claude Code local settings
+.claude/
+
+# macOS
+.DS_Store

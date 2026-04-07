@@ -1,0 +1,21 @@
+{
+  "name": "@speaky/audio",
+  "version": "1.0.0",
+  "description": "Audio capture and virtual mic output for Speaky Meet Agent",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "wav": "^1.0.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "@types/node": "^20.12.12",
+    "@types/wav": "^1.0.4"
+  }
+}

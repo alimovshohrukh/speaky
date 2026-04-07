@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""
+faster-whisper CLI wrapper for Speaky.
+Resolves models from the default HuggingFace cache (~/.cache/huggingface).
+No network required if the model has been downloaded at least once.
+"""
+import sys
+import os
+import argparse
+
+parser = argparse.ArgumentParser()
+parser.add_argument("audio", help="Path to WAV file")
+parser.add_argument("--model", default="base.en")
+parser.add_argument("--language", default="en")
+parser.add_argument("--output_format", default="txt")
+parser.add_argument("--output_dir", default=".")
+parser.add_argument("--task", default="transcribe")
+parser.add_argument("--beam_size", type=int, default=5)
+parser.add_argument("--vad_filter", default="true")
+args = parser.parse_args()
+
+vad = args.vad_filter.lower() in ("true", "1", "yes")
+
+from faster_whisper import WhisperModel
+
+model = WhisperModel(args.model, device="cpu", compute_type="int8")
+segments, info = model.transcribe(
+    args.audio,
+    language=args.language,
+    task=args.task,
+    beam_size=args.beam_size,
+    vad_filter=vad,
+)
+
+text = " ".join(seg.text.strip() for seg in segments).strip()
+
+base = os.path.splitext(os.path.basename(args.audio))[0]
+out_path = os.path.join(args.output_dir, base + ".txt")
+with open(out_path, "w") as f:
+    f.write(text + "\n")
+
+print(text)
